@@ -12,3 +12,5 @@ __pycache__/
 
 lab08/results/*.pt
 lab08/results/*.onnx
+lab09/results/*.onnx
+lab09/results/_cold_start_probe.py
