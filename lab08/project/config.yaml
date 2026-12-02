@@ -1,0 +1,28 @@
+project_name: Fashion-MNIST compact clothing classifier
+student: Kyrylo
+student_id: 71608
+seed: 42
+
+data:
+  dir: data
+  val_size: 5000
+  normalization: "mean/std computed on the training split only (no leakage from val/test)"
+  validation_checks: [shape, dtype, label_range, class_balance, exact_duplicates, value_range]
+
+model:
+  name: Lab3CNN
+
+train:
+  epochs: 5
+  batch_size: 128
+  eval_batch_size: 512
+  lr: 0.001
+  weight_decay: 0.0
+  num_workers: 0
+
+constraints:
+  max_latency_ms: 50.0
+  max_size_mb: 5.0
+
+reference:
+  lab3_cnn_test_accuracy: 89.11

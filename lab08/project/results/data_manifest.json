@@ -1,0 +1,64 @@
+{
+  "seed": 42,
+  "n_train": 55000,
+  "n_val": 5000,
+  "n_test": 10000,
+  "norm_mean_train_only": 0.2858983278274536,
+  "norm_std_train_only": 0.35294055938720703,
+  "train_index_hash": "387ab774b7e42b6cd49a0845661ce30bd74463b880ed264b70f1a3e6eda3c916",
+  "val_index_hash": "f77758c170d6fe95605c6fc80ff8360777564a338a1326259681662d62535884",
+  "test_images_sha256": "c867c93ff95360594e8ec3287995350b824dd110b11595c0e13d5423f621867a",
+  "test_labels_sha256": "d51d859896c55775b9e9e219b77ff03bcec1b6ac322f313544dc3f9e7bc94fae",
+  "validation": [
+    {
+      "split": "official_train",
+      "n_samples": 60000,
+      "shape_ok": true,
+      "dtype_ok": true,
+      "label_range_ok": true,
+      "n_labels_match": true,
+      "pixel_min": 0,
+      "pixel_max": 255,
+      "class_counts": {
+        "T-shirt/top": 6000,
+        "Trouser": 6000,
+        "Pullover": 6000,
+        "Dress": 6000,
+        "Coat": 6000,
+        "Sandal": 6000,
+        "Shirt": 6000,
+        "Sneaker": 6000,
+        "Bag": 6000,
+        "Ankle boot": 6000
+      },
+      "class_imbalance_ratio": 1.0,
+      "exact_duplicate_images": 0,
+      "all_checks_passed": true
+    },
+    {
+      "split": "official_test",
+      "n_samples": 10000,
+      "shape_ok": true,
+      "dtype_ok": true,
+      "label_range_ok": true,
+      "n_labels_match": true,
+      "pixel_min": 0,
+      "pixel_max": 255,
+      "class_counts": {
+        "T-shirt/top": 1000,
+        "Trouser": 1000,
+        "Pullover": 1000,
+        "Dress": 1000,
+        "Coat": 1000,
+        "Sandal": 1000,
+        "Shirt": 1000,
+        "Sneaker": 1000,
+        "Bag": 1000,
+        "Ankle boot": 1000
+      },
+      "class_imbalance_ratio": 1.0,
+      "exact_duplicate_images": 0,
+      "all_checks_passed": true
+    }
+  ]
+}

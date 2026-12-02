@@ -1,0 +1,4 @@
+variant,family,technique,test_accuracy,size_mb,latency_ms,params,source
+baseline_fp32,fp32,none (Lab 7 teacher),91.51,3.9885425567626953,2.1946000006209943,1044490.0,loaded `lab07/results/task1_baseline.pt`
+baseline_dynamic_int8,quantized,"dynamic PTQ (Linear, fbgemm)",91.56,1.6895122528076172,2.2720999995726743,,
+baseline_static_int8,quantized,"static PTQ (fbgemm, 500 calib)",91.49,1.0162410736083984,1.011849999486003,,

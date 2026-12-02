@@ -1,0 +1,5 @@
+target,variant,test_accuracy,latency_ms,size_mb,rule
+Cloud,pruned_fp32,92.07,1.664199999140692,2.8223133087158203,highest accuracy; server CPU/GPU makes latency and size secondary
+Edge,pruned_static_int8,92.06,0.7718999995631748,0.7230091094970703,lowest latency among variants within 1.0 pp of the best accuracy
+Mobile,pruned_static_int8,92.06,0.7718999995631748,0.7230091094970703,highest accuracy with size <= 1 MB (app bundle / RAM budget)
+TinyML,distilled_static_int8,87.61,0.40919999992183875,0.09434318542480469,INT8 and <= 256 KB (typical MCU flash budget); smallest such model

@@ -1,0 +1,8 @@
+bits,granularity,test_accuracy
+32,fp32,91.51
+8,per-tensor,91.48
+8,per-channel,91.5
+4,per-tensor,91.48
+4,per-channel,91.04
+2,per-tensor,10.0
+2,per-channel,50.58

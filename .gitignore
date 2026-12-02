@@ -10,3 +10,5 @@ lab07/results/*.pt
 __pycache__/
 *.pyc
 
+lab08/results/*.pt
+lab08/results/*.onnx

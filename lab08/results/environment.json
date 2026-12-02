@@ -1,0 +1,9 @@
+{
+  "backend": "fbgemm",
+  "machine": "AMD64",
+  "processor": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+  "platform": "Windows-10-10.0.19045-SP0",
+  "supported_engines": "none, onednn, x86, fbgemm",
+  "torch": "2.3.1+cpu",
+  "latency_threads": 1
+}

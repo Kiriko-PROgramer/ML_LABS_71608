@@ -1,0 +1,5 @@
+calibration,description,test_accuracy,delta_vs_fp32_pp
+random_train_500,500 random training images (required setting),91.49,-0.020000000000010232
+single_class_500,500 training images of one class (Trouser),91.51,0.0
+gaussian_noise_500,"500 synthetic N(0, 3^2) noise images",91.19,-0.3200000000000074
+random_train_10,only 10 random training images,91.49,-0.020000000000010232
