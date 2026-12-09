@@ -14,7 +14,7 @@ lab08/results/*.pt
 lab08/results/*.onnx
 lab09/results/*.onnx
 lab09/results/_cold_start_probe.py
-lab10/logs/loadtest_*.jsonl
+lab10/results/logs/loadtest_*.jsonl
 lab10/results/*_stats_history.csv
-lab10/test-results.xml
+lab10/src/test-results.xml
 .pytest_cache/

@@ -5,8 +5,8 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-LAB10 = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(LAB10 / "src"))
+SRC = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(SRC))
 
 from app.config import load_config, resolve
 

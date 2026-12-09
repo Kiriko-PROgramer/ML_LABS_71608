@@ -6,15 +6,15 @@ from pathlib import Path
 
 import numpy as np
 
-ROOT = Path(__file__).resolve().parents[1]
-REPO = ROOT.parent
+SRC = Path(__file__).resolve().parent
+REPO = SRC.parents[1]
 SOURCE_MODEL = REPO / "lab08" / "project" / "results" / "baseline.pt"
 SOURCE_METRICS = REPO / "lab08" / "project" / "results" / "metrics.json"
 SOURCE_MANIFEST = REPO / "lab08" / "project" / "results" / "data_manifest.json"
-MODEL_PATH = ROOT / "model" / "fashion_cnn_v1.pt"
-CARD_PATH = ROOT / "model" / "model_card.json"
-REFERENCE_PATH = ROOT / "model" / "reference_stats.npz"
-FIXTURE_PATH = ROOT / "tests" / "fixtures" / "regression_1000.npz"
+MODEL_PATH = SRC / "model" / "fashion_cnn_v1.pt"
+CARD_PATH = SRC / "model" / "model_card.json"
+REFERENCE_PATH = SRC / "model" / "reference_stats.npz"
+FIXTURE_PATH = SRC / "tests" / "fixtures" / "regression_1000.npz"
 DEFAULT_RAW = [
     REPO / "lab08" / "project" / "data" / "FashionMNIST" / "raw",
     REPO / "lab08" / "data" / "FashionMNIST" / "raw",

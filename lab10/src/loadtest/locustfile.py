@@ -5,11 +5,11 @@ from pathlib import Path
 import numpy as np
 from locust import HttpUser, constant, task
 
-LAB10 = Path(__file__).resolve().parents[2]
-_card = json.loads((LAB10 / "model" / "model_card.json").read_text(encoding="utf-8"))
+SRC = Path(__file__).resolve().parents[1]
+_card = json.loads((SRC / "model" / "model_card.json").read_text(encoding="utf-8"))
 _mean = float(_card["preprocessing"]["mean"])
 _std = float(_card["preprocessing"]["std"])
-_images = np.load(LAB10 / "tests" / "fixtures" / "regression_1000.npz")["images"]
+_images = np.load(SRC / "tests" / "fixtures" / "regression_1000.npz")["images"]
 _norm = ((_images.astype(np.float32) / 255.0 - _mean) / _std).astype(np.float32)
 PAYLOADS = [json.dumps({"image": np.round(x, 6).tolist()}).encode("utf-8") for x in _norm[:200]]
 HEADERS = {"Content-Type": "application/json"}

@@ -8,9 +8,9 @@ RUN pip install --no-cache-dir torch==2.3.1 --index-url https://download.pytorch
 
 COPY config.yaml .
 COPY model ./model
-COPY src/app ./src/app
+COPY app ./app
 
-ENV PYTHONPATH=/srv/lab10/src
+ENV PYTHONPATH=/srv/lab10
 EXPOSE 8000
 
 HEALTHCHECK --interval=30s --timeout=3s CMD python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')"

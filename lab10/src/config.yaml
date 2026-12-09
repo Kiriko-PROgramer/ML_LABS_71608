@@ -9,8 +9,8 @@ regression:
   margin: 0.02
 
 monitoring:
-  request_log: logs/requests.jsonl
-  alert_log: logs/alerts.jsonl
+  request_log: ../results/logs/requests.jsonl
+  alert_log: ../results/logs/alerts.jsonl
   reference: model/reference_stats.npz
   window: 200
   min_samples: 30
@@ -27,7 +27,7 @@ loadtest:
   duration_s: 30
   host: 127.0.0.1
   port: 8000
-  request_log: logs/loadtest_requests.jsonl
+  request_log: ../results/logs/loadtest_requests.jsonl
 
 drift_demo:
   seed: 42

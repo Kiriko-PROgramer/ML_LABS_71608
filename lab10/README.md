@@ -4,12 +4,12 @@
 **Student ID:** 71608
 **Dataset:** Fashion-MNIST
 **Service:** FastAPI + Uvicorn, PyTorch CPU inference
-**Run date (UTC):** 2026-12-09T00:12:35+00:00
+**Run date (UTC):** 2026-12-09T00:12:35+00:00  
 **Machine:** AMD Ryzen 9 5900HX with Radeon Graphics, Python 3.11.9
 
 ## 1. Task 1 — Final Model Artifact and Schemas
 
-The final artifact is the project baseline CNN trained in Lab 8 (`lab08/project/results/baseline.pt`), copied to `model/fashion_cnn_v1.pt` and described by `model/model_card.json`. It was chosen over the Lab 7/8 compressed variants because it is already tiny (20,490 parameters, 0.081 MB), meets the project constraints, and keeps the serving stack simple (one PyTorch state_dict, no quantization backend dependency).
+The final artifact is the project baseline CNN trained in Lab 8 (`lab08/project/results/baseline.pt`), copied to `src/model/fashion_cnn_v1.pt` and described by `src/model/model_card.json`. It was chosen over the Lab 7/8 compressed variants because it is already tiny (20,490 parameters, 0.081 MB), meets the project constraints, and keeps the serving stack simple (one PyTorch state_dict, no quantization backend dependency).
 
 | Property | Value |
 |---|---|
@@ -65,14 +65,14 @@ uvicorn app.main:app --host 127.0.0.1 --port 8000
 
 | File | What it checks |
 |---|---|
-| `tests/test_preprocessing.py` | normalization formula, shape/range/NaN validation errors, softmax, input hash, drift features, PSI/KS drift detection, retraining policy |
-| `tests/test_api.py` | `TestClient`: `/health`, valid prediction schema, agreement with direct model call, model loaded once, 400 errors for 6 kinds of bad input, request logging, drift endpoint alert |
-| `tests/test_regression.py` | accuracy on the fixed 1000-image test subset (`tests/fixtures/regression_1000.npz`, seed 42) ≥ threshold |
+| `src/tests/test_preprocessing.py` | normalization formula, shape/range/NaN validation errors, softmax, input hash, drift features, PSI/KS drift detection, retraining policy |
+| `src/tests/test_api.py` | `TestClient`: `/health`, valid prediction schema, agreement with direct model call, model loaded once, 400 errors for 6 kinds of bad input, request logging, drift endpoint alert |
+| `src/tests/test_regression.py` | accuracy on the fixed 1000-image test subset (`src/tests/fixtures/regression_1000.npz`, seed 42) ≥ threshold |
 
 Regression threshold = Lab 8 accuracy − 0.02 = 0.8949 − 0.02 = **0.8749**. The fixture is committed, so CI does not need to download the dataset and always evaluates exactly the same images.
 
 ```bash
-cd lab10
+cd lab10/src
 pytest -v
 ```
 
@@ -106,7 +106,7 @@ Comparison with the Lab 9 offline benchmark:
 
 ## 5. Task 5 — CI with GitHub Actions
 
-Workflow: `.github/workflows/lab10-ci.yml` — on every push and pull request: checkout → Python 3.11 → install CPU-only PyTorch and `lab10/requirements-service.txt` → `pytest -v` in `lab10/` → upload JUnit XML.
+Workflow: `.github/workflows/lab10-ci.yml` — on every push and pull request: checkout → Python 3.11 → install CPU-only PyTorch and `lab10/src/requirements-service.txt` → `pytest -v` in `lab10/src/` → upload JUnit XML.
 
 | run | commit | change | result | link |
 |---|---|---|---|---|
@@ -120,7 +120,7 @@ The deliberately failing run raised the regression margin so the threshold becam
 
 ### Request logging
 
-Every request is appended to `logs/requests.jsonl` (thread-safe JSON Lines): `time`, `request_id`, `status`, `input_hash` (SHA-256 of the float32 input, first 16 hex chars), `prediction`, `label`, `confidence`, `latency_ms`, `model_version` and three input summary features used for drift. Rejected requests are logged with `status: 400` and the error message. Last lines of the demo log:
+Every request is appended to `results/logs/requests.jsonl` (thread-safe JSON Lines): `time`, `request_id`, `status`, `input_hash` (SHA-256 of the float32 input, first 16 hex chars), `prediction`, `label`, `confidence`, `latency_ms`, `model_version` and three input summary features used for drift. Rejected requests are logged with `status: 400` and the error message. Last lines of the demo log:
 
 ```
 {"time":"2026-12-09T00:12:34.545+00:00","request_id":"cd823c5d444a","status":200,"input_hash":"1ffa582899740467","prediction":0,"label":"T-shirt/top","confidence":0.623476,"latency_ms":1.1945,"model_version":"1.0.0","features":{"mean_intensity":0.541075,"std_intensity":1.195172,"ink_fraction":0.428571}}
@@ -130,7 +130,7 @@ Every request is appended to `logs/requests.jsonl` (thread-safe JSON Lines): `ti
 
 ### Drift detection
 
-Reference: per-image features of 5,000 training images (`model/reference_stats.npz`): mean intensity, intensity std, ink fraction (share of pixels brighter than 0.5). The most recent 200 successful requests are compared with the reference using **KS test** (`scipy.stats.ks_2samp`) and **PSI** (10 quantile bins of the reference). **Alert if p < 0.01 or PSI > 0.2** on any feature; alerts are written to `logs/alerts.jsonl` and to the service log as `WARNING`.
+Reference: per-image features of 5,000 training images (`src/model/reference_stats.npz`): mean intensity, intensity std, ink fraction (share of pixels brighter than 0.5). The most recent 200 successful requests are compared with the reference using **KS test** (`scipy.stats.ks_2samp`) and **PSI** (10 quantile bins of the reference). **Alert if p < 0.01 or PSI > 0.2** on any feature; alerts are written to `results/logs/alerts.jsonl` and to the service log as `WARNING`.
 
 Simulation (`python lab10/src/lab10.py drift`): 5 "days" × 200 requests through the real API; from day 3 inputs are shifted by **+0.3** in normalized units (≈ 27 grey levels brighter, e.g. a new camera or lighting). Ground-truth labels are used only to compute daily accuracy, as delayed feedback would be in production.
 
@@ -149,7 +149,7 @@ Simulation (`python lab10/src/lab10.py drift`): 5 "days" × 200 requests through
 - Retraining is triggered on **day 5** (drift alert on 3 consecutive days (>= 3)). Accuracy on the labelled sample went from 0.917 (normal days) to 0.897 (shifted days); the drop is smaller than 5 points, so the drift rule fires before the accuracy rule — drift monitoring gives an early warning without needing labels.
 - Severe shift check (+0.6, all 1000 fixture images): accuracy **0.716** vs 0.8949 → policy decision: accuracy dropped by 0.179 (> 0.05).
 
-Alert log (`logs/alerts.jsonl`):
+Alert log (`results/logs/alerts.jsonl`):
 
 ```
 {"time":"2026-12-09T00:12:32.756+00:00","type":"drift_alert","tag":"day-3","n_samples":200,"reasons":["mean_intensity: KS p=3.88e-21 < 0.01","mean_intensity: PSI=1.754 > 0.2","ink_fraction: KS p=6.10e-03 < 0.01"]}
@@ -178,7 +178,7 @@ Other debt noted: a single Uvicorn worker is a scaling bottleneck; logs are loca
 The project model is now available as a running HTTP service with health check, validation, logging, drift monitoring, tests and CI. Optional Docker image:
 
 ```bash
-cd lab10
+cd lab10/src
 docker build -t fashion-cnn:1.0.0 .
 docker run -p 8000:8000 fashion-cnn:1.0.0
 curl http://127.0.0.1:8000/health
@@ -188,7 +188,7 @@ Reproduce everything:
 
 ```bash
 python lab10/src/build_artifacts.py        # model card, regression fixture, drift reference
-cd lab10 && pytest -v && cd ..            # tests
+cd lab10/src && pytest -v && cd ../..     # tests
 python lab10/src/lab10.py all             # load test + drift demo + report
 ```
 
@@ -197,5 +197,5 @@ python lab10/src/lab10.py all             # load test + drift demo + report
 - Passing CI: `.github/workflows/lab10-ci.yml`, runs listed in Section 5
 - Local test run: `results/task3_pytest_output.txt`
 - Load-test table: `results/task4_loadtest.csv`, `results/task4_loadtest.png`, raw Locust CSVs `results/locust_c*_stats.csv`
-- Drift alert demonstration in logs: `logs/requests.jsonl`, `logs/alerts.jsonl`, `results/task6_drift_days.csv`, `results/task6_drift_demo.png`
+- Drift alert demonstration in logs: `results/logs/requests.jsonl`, `results/logs/alerts.jsonl`, `results/task6_drift_days.csv`, `results/task6_drift_demo.png`
 - Debt analysis: Section 6
