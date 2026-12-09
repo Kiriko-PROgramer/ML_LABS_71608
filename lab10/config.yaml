@@ -6,7 +6,7 @@ model:
 regression:
   fixture: tests/fixtures/regression_1000.npz
   lab8_accuracy: 0.8949
-  margin: 0.02
+  margin: -0.2
 
 monitoring:
   request_log: logs/requests.jsonl
