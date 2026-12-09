@@ -1,0 +1,23 @@
+[
+  {
+    "run": "1 \u2014 Lab 10 added",
+    "commit": "9a32d87",
+    "change": "service, tests, workflow",
+    "result": "passed",
+    "link": "[run 48196554103](https://github.com/Kiriko-PROgramer/ML_LABS_71608/actions/runs/48196554103)"
+  },
+  {
+    "run": "2 \u2014 deliberate failure",
+    "commit": "c913895",
+    "change": "regression margin 0.02 \u2192 -0.2 (threshold 1.0949)",
+    "result": "failed at `Run tests` (regression test)",
+    "link": "[run 48197075771](https://github.com/Kiriko-PROgramer/ML_LABS_71608/actions/runs/48197075771)"
+  },
+  {
+    "run": "3 \u2014 revert",
+    "commit": "adf7be8",
+    "change": "`git revert` of run 2",
+    "result": "passed",
+    "link": "[run 48197132149](https://github.com/Kiriko-PROgramer/ML_LABS_71608/actions/runs/48197132149)"
+  }
+]

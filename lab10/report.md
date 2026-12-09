@@ -108,7 +108,11 @@ Comparison with the Lab 9 offline benchmark:
 
 Workflow: `.github/workflows/lab10-ci.yml` — on every push and pull request: checkout → Python 3.11 → install CPU-only PyTorch and `lab10/requirements-service.txt` → `pytest -v` in `lab10/` → upload JUnit XML.
 
-_CI runs will be listed here after the workflow has run on GitHub (Actions tab)._
+| run | commit | change | result | link |
+|---|---|---|---|---|
+| 1 — Lab 10 added | 9a32d87 | service, tests, workflow | passed | [run 48196554103](https://github.com/Kiriko-PROgramer/ML_LABS_71608/actions/runs/48196554103) |
+| 2 — deliberate failure | c913895 | regression margin 0.02 → -0.2 (threshold 1.0949) | failed at `Run tests` (regression test) | [run 48197075771](https://github.com/Kiriko-PROgramer/ML_LABS_71608/actions/runs/48197075771) |
+| 3 — revert | adf7be8 | `git revert` of run 2 | passed | [run 48197132149](https://github.com/Kiriko-PROgramer/ML_LABS_71608/actions/runs/48197132149) |
 
 The deliberately failing run raised the regression margin so the threshold became impossible to reach; the regression test failed and the workflow was red. Reverting the commit made the pipeline green again. This shows that CI blocks a model or code change that degrades accuracy.
 
