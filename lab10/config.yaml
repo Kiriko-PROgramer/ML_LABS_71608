@@ -1,0 +1,37 @@
+model:
+  artifact: model/fashion_cnn_v1.pt
+  card: model/model_card.json
+  threads: 1
+
+regression:
+  fixture: tests/fixtures/regression_1000.npz
+  lab8_accuracy: 0.8949
+  margin: 0.02
+
+monitoring:
+  request_log: logs/requests.jsonl
+  alert_log: logs/alerts.jsonl
+  reference: model/reference_stats.npz
+  window: 200
+  min_samples: 30
+  ks_p_threshold: 0.01
+  psi_threshold: 0.2
+  psi_bins: 10
+
+retraining:
+  consecutive_drift_days: 3
+  max_accuracy_drop: 0.05
+
+loadtest:
+  concurrency: [1, 10, 50, 100]
+  duration_s: 30
+  host: 127.0.0.1
+  port: 8000
+  request_log: logs/loadtest_requests.jsonl
+
+drift_demo:
+  seed: 42
+  days: 5
+  requests_per_day: 200
+  shift_from_day: 3
+  brightness_shift: 0.3

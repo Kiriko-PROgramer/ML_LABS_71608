@@ -1,0 +1,47 @@
+============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-8.2.2, pluggy-1.7.0 -- C:\Users\Kiriya\Desktop\lessons\.venv\Scripts\python.exe
+rootdir: C:\Users\Kiriya\Desktop\lessons\lab10
+configfile: pytest.ini
+testpaths: tests
+plugins: anyio-4.16.0
+collecting ... collected 31 items
+
+tests/test_api.py::test_health PASSED                                    [  3%]
+tests/test_api.py::test_predict_valid_image PASSED                       [  6%]
+tests/test_api.py::test_predict_matches_direct_model PASSED              [  9%]
+tests/test_api.py::test_model_loaded_once PASSED                         [ 12%]
+tests/test_api.py::test_wrong_shape_returns_400 PASSED                   [ 16%]
+tests/test_api.py::test_raw_pixels_return_400 PASSED                     [ 19%]
+tests/test_api.py::test_ragged_rows_return_400 PASSED                    [ 22%]
+tests/test_api.py::test_missing_field_returns_400 PASSED                 [ 25%]
+tests/test_api.py::test_non_numeric_returns_400 PASSED                   [ 29%]
+tests/test_api.py::test_invalid_json_returns_400 PASSED                  [ 32%]
+tests/test_api.py::test_requests_are_logged PASSED                       [ 35%]
+tests/test_api.py::test_drift_endpoint_alerts_on_shift PASSED            [ 38%]
+tests/test_preprocessing.py::test_normalize_raw_matches_training_formula PASSED [ 41%]
+tests/test_preprocessing.py::test_normalize_raw_rejects_bad_values PASSED [ 45%]
+tests/test_preprocessing.py::test_validate_image_accepts_normalized_input PASSED [ 48%]
+tests/test_preprocessing.py::test_validate_image_accepts_range_limits PASSED [ 51%]
+tests/test_preprocessing.py::test_validate_image_rejects_bad_input[image0-shape] PASSED [ 54%]
+tests/test_preprocessing.py::test_validate_image_rejects_bad_input[image1-shape] PASSED [ 58%]
+tests/test_preprocessing.py::test_validate_image_rejects_bad_input[image2-shape] PASSED [ 61%]
+tests/test_preprocessing.py::test_validate_image_rejects_bad_input[image3-rows of equal length] PASSED [ 64%]
+tests/test_preprocessing.py::test_validate_image_rejects_bad_input[image4-normalized] PASSED [ 67%]
+tests/test_preprocessing.py::test_validate_image_rejects_bad_input[image5-normalized] PASSED [ 70%]
+tests/test_preprocessing.py::test_validate_image_rejects_nan PASSED      [ 74%]
+tests/test_preprocessing.py::test_softmax_is_a_distribution_and_stable PASSED [ 77%]
+tests/test_preprocessing.py::test_input_hash_is_deterministic PASSED     [ 80%]
+tests/test_preprocessing.py::test_image_features_ranges PASSED           [ 83%]
+tests/test_preprocessing.py::test_psi_detects_shift PASSED               [ 87%]
+tests/test_preprocessing.py::test_detect_drift_on_shifted_images PASSED  [ 90%]
+tests/test_preprocessing.py::test_retraining_policy PASSED               [ 93%]
+tests/test_regression.py::test_fixture_is_fixed PASSED                   [ 96%]
+tests/test_regression.py::test_regression_accuracy PASSED                [100%]
+
+============================== warnings summary ===============================
+tests/test_api.py::test_health
+  C:\Users\Kiriya\Desktop\lessons\.venv\Lib\site-packages\starlette\formparsers.py:12: PendingDeprecationWarning: Please use `import python_multipart` instead.
+    import multipart
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================= 31 passed, 1 warning in 11.59s ========================

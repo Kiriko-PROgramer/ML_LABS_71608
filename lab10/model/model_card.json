@@ -1,0 +1,47 @@
+{
+  "name": "fashion-cnn",
+  "version": "1.0.0",
+  "artifact": "model/fashion_cnn_v1.pt",
+  "artifact_sha256": "07cf688d18bae55ae9ad1376980ceed106f3613549d1c2ff8fbac18b014e44a6",
+  "source": "lab08/project/results/baseline.pt",
+  "architecture": "Conv(1->16,3x3)-ReLU-MaxPool-Conv(16->32,3x3)-ReLU-MaxPool-Linear(1568->10)",
+  "framework": "pytorch state_dict",
+  "params": 20490,
+  "size_mb": 0.0808,
+  "lab8_test_accuracy": 0.8949,
+  "lab8_test_macro_f1": 0.8954,
+  "preprocessing": {
+    "mean": 0.2858983278274536,
+    "std": 0.35294055938720703,
+    "formula": "x_norm = (pixel / 255 - mean) / std",
+    "fitted_on": "training split only (lab08 data pipeline)"
+  },
+  "input_schema": {
+    "field": "image",
+    "shape": [
+      28,
+      28
+    ],
+    "dtype": "float32",
+    "channels": "grayscale (1 channel)",
+    "valid_range": [
+      -0.8100466784657578,
+      2.023291608684491
+    ]
+  },
+  "output_schema": {
+    "probabilities": "list of 10 float32 values that sum to 1 (softmax)",
+    "classes": [
+      "T-shirt/top",
+      "Trouser",
+      "Pullover",
+      "Dress",
+      "Coat",
+      "Sandal",
+      "Shirt",
+      "Sneaker",
+      "Bag",
+      "Ankle boot"
+    ]
+  }
+}
